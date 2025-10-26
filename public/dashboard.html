@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - QA Test App</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <h1>QA Test App</h1>
+            <ul>
+                <li><a href="/dashboard">Dashboard</a></li>
+                <li><a href="/profile">Profile</a></li>
+                <li><a href="#" id="logout-btn">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="dashboard">
+            <h2>Welcome, <span id="user-name">User</span>!</h2>
+
+            <div class="dashboard-cards">
+                <div class="card">
+                    <h3>Test Results</h3>
+                    <div class="stat">42</div>
+                    <p>Tests Passed</p>
+                </div>
+                <div class="card">
+                    <h3>Code Reviews</h3>
+                    <div class="stat">15</div>
+                    <p>PRs Reviewed</p>
+                </div>
+                <div class="card">
+                    <h3>Visual Tests</h3>
+                    <div class="stat">8</div>
+                    <p>Screenshots Compared</p>
+                </div>
+            </div>
+
+            <div class="recent-activity">
+                <h3>Recent Activity</h3>
+                <ul>
+                    <li>✅ Smoke tests passed - 2 minutes ago</li>
+                    <li>🤖 AI code review completed - 5 minutes ago</li>
+                    <li>🎨 Visual regression test - 1 hour ago</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Fetch user info
+        fetch('/api/user')
+            .then(res => res.json())
+            .then(user => {
+                document.getElementById('user-name').textContent = user.name;
+            })
+            .catch(() => {
+                window.location.href = '/login';
+            });
+
+        // Logout
+        document.getElementById('logout-btn').addEventListener('click', async (e) => {
+            e.preventDefault();
+            await fetch('/api/logout', { method: 'POST' });
+            window.location.href = '/';
+        });
+    </script>
+</body>
+</html>
